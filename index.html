@@ -102,6 +102,7 @@ button,a{font:inherit}
   const RATING_URL="https://pinkori-game.vercel.app/api/game-rating";
   const sessionParams=new URLSearchParams(location.hash.slice(1));
   const sessionToken=sessionParams.get("sessionToken")||"";
+  if(sessionToken)history.replaceState(null,"",location.pathname+location.search);
   let currentGameId="";
   const FALLBACK_IMAGE="https://pinkori-cdn.vercel.app/logogame.png";
   const params=new URLSearchParams(location.search);
