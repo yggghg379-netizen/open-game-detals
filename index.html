@@ -179,14 +179,29 @@ button,a{font:inherit}
   async function init(){
     if(!requestedId){showError("Select a game in PINKORI to view its details. Open Game Details from the game card.");return;}
     try{
-      const response=await fetch(CATALOG_URL,{cache:"no-store",headers:{Accept:"application/json"}});
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),12000);
+      let response;
+      try {
+        response=await fetch(CATALOG_URL,{cache:"no-store",headers:{Accept:"application/json"},signal:controller.signal});
+      } catch(fetchError) {
+        if(fetchError&&fetchError.name==="AbortError")throw new Error("Game information request timed out. Please try again.");
+        throw fetchError;
+      } finally {
+        clearTimeout(timeout);
+      }
       if(!response.ok)throw new Error("HTTP "+response.status);
       const payload=await response.json();
       const games=Array.isArray(payload.experiences)?payload.experiences:[];
       const game=games.find(item=>item&&String(item.id)===String(requestedId));
       if(!game){showError("This game could not be found. It may have been removed or is no longer public.");return;}
       render(game);
-    }catch(error){console.error("PINKORI game details:",error);showError("Could not load this game's information. Check your connection and try again.");}
+    }catch(error){
+      console.error("PINKORI game details:",error);
+      showError(error&&error.message&&error.message.includes("timed out")
+        ? "The game information server did not respond in time. Please reload and try again."
+        : "Could not load this game's information. Check your connection and try again.");
+    }
   }
   el("backButton").addEventListener("click",event=>{event.preventDefault();if(history.length>1)history.back();else location.href="https://pinkori.vercel.app/";});
   init();
