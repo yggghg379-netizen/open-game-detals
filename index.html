@@ -33,7 +33,7 @@ button,a{font:inherit}
 .votes-percent{font-size:14px;color:#bbb}
 .votes-count{font-size:12px;color:#bbb;margin-top:3px}
 .votes-buttons{display:flex;gap:8px}
-.vote-btn{filter:grayscale(1) brightness(.62);background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 12px;border-radius:8px;display:grid;place-items:center;cursor:pointer;transition:filter .15s,border-color .15s,background .15s}.vote-btn.active-like{filter:none;color:#62d98b;border-color:#62d98b;background:rgba(98,217,139,.12)}.vote-btn.active-dislike{filter:none;color:#ff7785;border-color:#ff7785;background:rgba(255,119,133,.12)}.vote-btn:disabled{opacity:.5;cursor:wait}
+.vote-btn{filter:none;background:transparent;border:1px solid rgba(255,255,255,.3);color:#bdbdbd;padding:8px 12px;border-radius:8px;display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s,color .15s}.vote-btn.active-like,.vote-btn.active-dislike{color:#fff;border-color:rgba(255,255,255,.72);background:rgba(255,255,255,.14)}.vote-btn:disabled{opacity:.5;cursor:wait}
 .details-list{display:flex;flex-direction:column}
 .detail-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;min-width:0}
 .detail-row:last-child{border-bottom:0}
@@ -78,11 +78,11 @@ button,a{font:inherit}
       <p class="desc-text" id="description"></p>
       <section class="votes-box">
         <div class="votes-left">
-          <div class="votes-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></div>
+          <div class="votes-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3h-4v12h4V3zM1 13c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.58-6.59c.37-.36.59-.86.59-1.41V5c0-1.1-.9-2-2-2H7c-.83 0-1.54.5-1.84 1.22L2.14 11.27c-.09.23-.14.47-.14.73v1z"/></svg></div>
           <div><div class="votes-percent" id="votePercent">Rating not available</div><div class="votes-count" id="voteCount">VOTES</div></div>
         </div>
         <div class="votes-buttons">
-          <button class="vote-btn" id="likeButton" type="button" aria-label="Like" title="Like"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23 3h-4v12h4V3zM1 13c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.58-6.59c.37-.36.59-.86.59-1.41V5c0-1.1-.9-2-2-2H7c-.83 0-1.54.5-1.84 1.22L2.14 11.27c-.09.23-.14.47-.14.73v1z"/></svg></button>
+          <button class="vote-btn" id="likeButton" type="button" aria-label="Like" title="Like"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
           <button class="vote-btn" id="dislikeButton" type="button" aria-label="Dislike" title="Dislike"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
         </div>
       </section>
