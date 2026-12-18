@@ -110,10 +110,10 @@ button,a{font:inherit}
   const el=id=>document.getElementById(id);
   const value=(...items)=>items.find(v=>v!==undefined&&v!==null&&String(v).trim()!=="");
   const display=v=>v===undefined||v===null||String(v).trim()===""?"Not specified":String(v);
-  const fmt=v=>{if(v===undefined||v===null||String(v).trim()==="")return "—";const n=Number(v);return Number.isFinite(n)?new Intl.NumberFormat().format(n):String(v);};
+  const fmt=v=>{if(v===undefined||v===null||String(v).trim()==="")return "—";const n=Number(v);return Number.isFinite(n)?new Intl.NumberFormat("en-US",{notation:"compact",compactDisplay:"short",maximumFractionDigits:1}).format(n):String(v);};
   const date=v=>{if(!v)return "Not specified";const d=new Date(v);return Number.isNaN(d.getTime())?String(v):new Intl.DateTimeFormat("en-US",{day:"2-digit",month:"short",year:"numeric"}).format(d);};
   function showError(message){el("loading").classList.add("hidden");el("gameContent").classList.add("hidden");el("errorText").textContent=message;el("error").classList.remove("hidden");}
-  function addDetail(label,v){const row=document.createElement("div");row.className="detail-row";const key=document.createElement("span");key.className="detail-label";key.textContent=label;const val=document.createElement("span");val.className="detail-value";val.textContent=display(v);row.append(key,val);el("detailsList").append(row);}
+  function addDetail(label,v){const row=document.createElement("div");row.className="detail-row";const key=document.createElement("span");key.className="detail-label";key.textContent=label;const val=document.createElement("span");val.className="detail-value";const n=Number(v);val.textContent=v!==undefined&&v!==null&&String(v).trim()!==""&&Number.isFinite(n)?fmt(n):display(v);row.append(key,val);el("detailsList").append(row);}
   function setRating(data){
     const likes=Number(data.likes||0),dislikes=Number(data.dislikes||0),votes=likes+dislikes;
     el("rating").textContent=data.rating===null||data.rating===undefined?"—":Number(data.rating)+"%";
