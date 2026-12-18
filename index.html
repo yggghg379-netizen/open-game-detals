@@ -3,117 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#17191c">
 <title>Game Details | PINKORI</title>
 <style>
-:root{color-scheme:dark;--bg:#111214;--surface:#181a1f;--card:#1d2026;--border:#2b2f38;--text:#f7f8fa;--muted:#9ba3af;--blue:#3366ff;--blue-hover:#2857e8;--green:#35c98a}
+:root{color-scheme:dark;--bg:#111214;--sheet:#17191c;--line:rgba(255,255,255,.1);--text:#fff;--muted:#bbb;--blue:#2563eb}
 *{box-sizing:border-box}
-html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,rgba(51,102,255,.13),transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
 button,a{font:inherit}
-button{color:inherit}
-.page{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:22px 0 64px}
-.topbar{height:54px;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;letter-spacing:.08em}
-.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;font-size:16px}
-.back{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid var(--border);border-radius:10px;background:#191b20;color:#e8eaf0;text-decoration:none;cursor:pointer}
-.back:hover{background:#22252d}
-.kicker{color:#8da8ff;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;align-items:center;min-height:280px;padding:30px;border:1px solid var(--border);border-radius:22px;background:linear-gradient(115deg,rgba(35,40,52,.98),rgba(24,26,32,.98));overflow:hidden;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hero-image) center/cover no-repeat;opacity:.13;filter:blur(22px);transform:scale(1.08)}
-.hero-main{min-width:0}
-.game-heading{display:flex;align-items:center;gap:20px;min-width:0}
-.game-icon{width:112px;height:112px;flex:0 0 112px;border-radius:22px;object-fit:cover;background:#282d38;border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 34px rgba(0,0,0,.25)}
-.game-title{font-size:clamp(26px,4vw,42px);line-height:1.08;letter-spacing:-.035em;margin:0 0 9px;overflow-wrap:anywhere}
-.creator{color:var(--muted);font-size:14px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
-.pill{padding:7px 10px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(8,10,14,.34);font-size:12px;color:#d7dce5}
-.hero-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.play{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:white;text-decoration:none;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(51,102,255,.25)}
-.play:hover{background:var(--blue-hover)}
-.play.disabled{background:#343943;color:#a5abb6;box-shadow:none;cursor:not-allowed}
-.action-note{color:var(--muted);font-size:11px;text-align:center;line-height:1.5}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
-.stat{padding:17px 19px;border:1px solid var(--border);border-radius:14px;background:var(--surface);min-width:0}
-.stat-label{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-.stat-value{display:block;font-size:22px;font-weight:800;overflow-wrap:anywhere}
-.content-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:18px;align-items:start}
-.panel{padding:23px;border:1px solid var(--border);border-radius:17px;background:var(--surface);min-width:0}
-.panel h2{font-size:16px;margin:0 0 16px;font-weight:800}
-.description{color:#c6cbd4;font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-.description.empty{color:#747d8a;font-style:italic}
-.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
-.detail{display:flex;flex-direction:column;gap:6px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);min-width:0}
-.detail:nth-last-child(-n+2){border-bottom:0}
-.detail-label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.detail-value{font-size:13px;font-weight:650;color:#edf0f5;overflow-wrap:anywhere}
-.state{padding:70px 20px;text-align:center;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
-.state h1{font-size:22px;margin:0 0 10px}
-.state p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 auto;max-width:480px}
+.page{position:relative;width:min(100%,760px);height:min(900px,calc(100dvh - 48px));min-height:560px;background:var(--sheet);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 70px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.07)}
+.sheet-handle{width:40px;height:4px;background:rgba(255,255,255,.3);border-radius:2px;margin:10px auto;flex:0 0 auto}
+.close-btn{position:absolute;top:15px;left:18px;z-index:2;width:34px;height:34px;display:grid;place-items:center;border:0;background:transparent;color:#fff;font-size:27px;cursor:pointer;text-decoration:none}
+.sheet-content{flex:1;min-height:0;overflow-y:auto;padding:0 24px 28px;scrollbar-width:thin;scrollbar-color:#393d45 transparent}
+.sheet-header{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-top:28px;min-width:0}
+.sheet-game-icon{width:80px;height:80px;flex:0 0 80px;border-radius:16px;background:#333;object-fit:cover}
+.sheet-heading{min-width:0}
+.sheet-game-title{font-size:22px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;margin:0 0 7px}
+.sheet-dev{font-size:14px;color:#ccc;overflow-wrap:anywhere}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px;padding:0 2px}
+.stat-item{display:flex;flex-direction:column;gap:5px;min-width:0}
+.stat-label{font-size:12px;color:#bbb}
+.stat-value{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.desc-title{font-size:18px;font-weight:700;margin:0 0 8px}
+.desc-text{font-size:14px;color:#ccc;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 24px}
+.votes-box{background:rgba(255,255,255,.1);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.votes-left{display:flex;align-items:center;gap:12px;min-width:0}
+.votes-thumb{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#bdbdbd;flex:0 0 32px}
+.votes-thumb svg{width:28px;height:28px}
+.votes-percent{font-size:14px;color:#bbb}
+.votes-count{font-size:12px;color:#bbb;margin-top:3px}
+.votes-buttons{display:flex;gap:8px}
+.vote-btn{filter:grayscale(1) brightness(.62);background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 12px;border-radius:8px;display:grid;place-items:center}
+.details-list{display:flex;flex-direction:column}
+.detail-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;min-width:0}
+.detail-row:last-child{border-bottom:0}
+.detail-label{color:#ccc;flex:1;min-width:0}
+.detail-value{font-weight:500;display:flex;align-items:center;justify-content:flex-end;text-align:right;max-width:58%;overflow-wrap:anywhere;word-break:break-word}
+.sheet-bottom-bar{flex:0 0 auto;background:var(--sheet);padding:12px 24px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;border-top:1px solid var(--line)}
+.bottom-icon{width:24px;height:24px;flex:0 0 24px;color:#fff;opacity:.9}
+.play-btn{flex:1;min-width:0;height:48px;padding:0 18px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.play-btn:hover{background:#1d4ed8}
+.play-btn:disabled{background:#343943;color:#a5abb6;cursor:not-allowed}
+.state{margin:auto;padding:54px 24px;text-align:center;color:#bbb;max-width:500px;line-height:1.6}
+.state h1{font-size:21px;color:#fff;margin:0 0 10px}
+.state p{font-size:14px;margin:0}
 .spinner{width:28px;height:28px;margin:0 auto 16px;border:3px solid #343945;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.game-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.game-card{display:flex;gap:13px;align-items:center;padding:13px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none;min-width:0;transition:border-color .15s,transform .15s}
-.game-card:hover{border-color:#526fc7;transform:translateY(-2px)}
-.game-card img{width:62px;height:62px;flex:0 0 62px;border-radius:12px;object-fit:cover;background:#292e38}
-.game-card strong{display:block;font-size:14px;overflow-wrap:anywhere}
-.game-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.footer{margin-top:26px;text-align:center;color:#737b88;font-size:11px}
 .hidden{display:none!important}
-@media(max-width:800px){.page{width:min(100% - 32px,680px);padding-top:14px}.hero{grid-template-columns:1fr;gap:22px;padding:22px;min-height:0}.hero-actions{max-width:340px}.content-grid{grid-template-columns:1fr}.game-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.page{width:calc(100% - 24px);padding:10px 0 36px}.topbar{height:46px;margin-bottom:14px}.brand{font-size:13px}.back{padding:8px 10px;font-size:12px}.hero{padding:17px;border-radius:16px;gap:18px}.game-heading{align-items:flex-start;gap:13px}.game-icon{width:82px;height:82px;flex-basis:82px;border-radius:16px}.game-title{font-size:25px}.creator{font-size:12px}.pills{margin-top:13px;gap:6px}.pill{font-size:10px;padding:6px 8px}.hero-actions{max-width:none}.play{min-height:48px}.stats{gap:8px;margin:12px 0 14px}.stat{padding:12px 10px;border-radius:11px}.stat-label{font-size:9px;letter-spacing:.04em}.stat-value{font-size:17px}.panel{padding:17px;border-radius:14px}.panel h2{font-size:15px}.description{font-size:13px;line-height:1.7}.details{grid-template-columns:1fr;gap:0}.detail:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.07)}.detail:last-child{border-bottom:0}.detail{padding:12px 0}.game-list{grid-template-columns:1fr;gap:9px}.game-card img{width:54px;height:54px;flex-basis:54px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(min-width:1000px){.page{width:min(760px,calc(100vw - 80px));height:min(900px,calc(100dvh - 64px))}.sheet-content{padding-left:32px;padding-right:32px}.sheet-bottom-bar{padding-left:32px;padding-right:32px}}
+@media(max-width:600px){body{padding:0}.page{width:100%;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}.sheet-content{padding:0 16px 24px}.sheet-header{padding-top:28px;gap:12px;margin-bottom:20px}.sheet-game-icon{width:72px;height:72px;flex-basis:72px;border-radius:14px}.sheet-game-title{font-size:20px}.sheet-dev{font-size:13px}.stats-grid{gap:8px;margin-bottom:22px}.stat-label{font-size:11px}.stat-value{font-size:14px}.desc-title{font-size:17px}.desc-text{font-size:13px}.votes-box{padding:10px;margin-bottom:20px}.votes-buttons{gap:6px}.vote-btn{padding:7px 9px}.detail-row{padding:13px 0;font-size:13px;gap:10px}.detail-value{max-width:56%}.sheet-bottom-bar{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:11px}}
+@media(max-width:360px){.sheet-content{padding-left:13px;padding-right:13px}.stats-grid{gap:6px}.stat-label{font-size:10px}.stat-value{font-size:13px}.sheet-bottom-bar{padding-left:13px;padding-right:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <main class="page">
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark">P</span><span>PINKORI</span></div>
-    <button class="back" id="backButton" type="button" aria-label="Go back">← <span>Back</span></button>
-  </header>
+  <div class="sheet-handle"></div>
+  <a class="close-btn" id="backButton" href="https://pinkori.vercel.app/" aria-label="Back">×</a>
   <section id="loading" class="state"><div class="spinner"></div><h1>Loading game details</h1><p>Getting the latest public game information.</p></section>
   <section id="error" class="state hidden"><h1>Game details unavailable</h1><p id="errorText">The game could not be loaded.</p></section>
-  <section id="catalog" class="hidden">
-    <p class="kicker">PINKORI experiences</p>
-    <h1 style="font-size:clamp(26px,4vw,38px);margin:0">Discover games</h1>
-    <p style="color:var(--muted);font-size:14px">Choose a game to view its details.</p>
-    <div class="game-list" id="gameList"></div>
-  </section>
-  <section id="details" class="hidden">
-    <p class="kicker">PINKORI experience</p>
-    <div class="hero" id="hero">
-      <div class="hero-main">
-        <div class="game-heading">
-          <img class="game-icon" id="gameIcon" alt="Game icon">
-          <div style="min-width:0">
-            <h1 class="game-title" id="gameTitle"></h1>
-            <div class="creator" id="gameCreator"></div>
-          </div>
+  <div id="gameContent" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0">
+    <div class="sheet-content">
+      <header class="sheet-header">
+        <img class="sheet-game-icon" id="gameIcon" alt="Game icon">
+        <div class="sheet-heading"><h1 class="sheet-game-title" id="gameTitle"></h1><div class="sheet-dev" id="gameDeveloper"></div></div>
+      </header>
+      <section class="stats-grid">
+        <div class="stat-item"><span class="stat-label">Rating</span><span class="stat-value" id="rating">—</span></div>
+        <div class="stat-item"><span class="stat-label">Active</span><span class="stat-value" id="active">—</span></div>
+        <div class="stat-item"><span class="stat-label">Visits</span><span class="stat-value" id="visits">—</span></div>
+        <div class="stat-item"><span class="stat-label">Maturity</span><span class="stat-value" id="maturity">—</span></div>
+      </section>
+      <h2 class="desc-title">Description</h2>
+      <p class="desc-text" id="description"></p>
+      <section class="votes-box">
+        <div class="votes-left">
+          <div class="votes-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></div>
+          <div><div class="votes-percent" id="votePercent">Rating not available</div><div class="votes-count" id="voteCount">VOTES</div></div>
         </div>
-        <div class="pills" id="gamePills"></div>
-      </div>
-      <div class="hero-actions">
-        <a class="play disabled" id="playButton" aria-disabled="true">▶ <span>Play unavailable</span></a>
-        <div class="action-note" id="playNote">A play link has not been published for this experience.</div>
-      </div>
-    </div>
-    <div class="stats">
-      <div class="stat"><span class="stat-label">Active players</span><span class="stat-value" id="activePlayers">0</span></div>
-      <div class="stat"><span class="stat-label">Visits</span><span class="stat-value" id="visits">0</span></div>
-      <div class="stat"><span class="stat-label">Maturity</span><span class="stat-value" id="maturity">Not rated</span></div>
-    </div>
-    <div class="content-grid">
-      <section class="panel">
-        <h2>Description</h2>
-        <div class="description" id="description"></div>
+        <div class="votes-buttons" aria-hidden="true">
+          <span class="vote-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23 3h-4v12h4V3zM1 13c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.58-6.59c.37-.36.59-.86.59-1.41V5c0-1.1-.9-2-2-2H7c-.83 0-1.54.5-1.84 1.22L2.14 11.27c-.09.23-.14.47-.14.73v1z"/></svg></span>
+          <span class="vote-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></span>
+        </div>
       </section>
-      <section class="panel">
-        <h2>Experience details</h2>
-        <div class="details" id="detailsList"></div>
-      </section>
+      <section class="details-list" id="detailsList"></section>
     </div>
-  </section>
-  <footer class="footer">PINKORI · Game information is provided by the experience creator.</footer>
+    <footer class="sheet-bottom-bar">
+      <svg class="bottom-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11a3 3 0 1 0-2.83-4H14a3 3 0 0 0 2 4zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.67 0-6 1.34-6 4v2h12v-2c0-2.66-3.33-4-6-4zm8 .1c-.42 0-.88.03-1.35.1 1.4.83 2.35 2.1 2.35 3.8v2h5v-2c0-2.5-3.2-3.9-6-3.9z"/></svg>
+      <svg class="bottom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><circle cx="7.8" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="16.2" cy="12" r="1.15" fill="currentColor" stroke="none"/></svg>
+      <button class="play-btn" id="playButton" type="button" disabled>Play unavailable</button>
+    </footer>
+  </div>
 </main>
 <script>
 (function(){
@@ -122,109 +102,54 @@ button{color:inherit}
   const FALLBACK_IMAGE="https://pinkori-cdn.vercel.app/logogame.png";
   const params=new URLSearchParams(location.search);
   const requestedId=params.get("id")||params.get("gameId")||params.get("experienceId")||"";
-  const byId=id=>document.getElementById(id);
-  let allGames=[];
-  function text(value,fallback){return value===undefined||value===null||String(value).trim()===""?(fallback||"Not specified"):String(value);}
-  function number(value){const n=Number(value);return Number.isFinite(n)?new Intl.NumberFormat().format(n):"0";}
-  function safeImage(game){
-    const candidates=[game.image,game.imageUrl,game.imageURL,game.image_url,game.thumbnail,game.thumbnailUrl,game.thumbnail_url,game.icon,game.iconUrl,game.icon_url,game.gameImage,game.gameImageUrl,game.cover];
-    for(const item of candidates){
-      const value=item&&typeof item==="object"?(item.url||item.src||item.href||item.downloadURL||item.downloadUrl||item.path):item;
-      if(typeof value==="string"&&value.trim()){
-        try{const url=new URL(value.trim(),location.origin);if(url.protocol==="https:"||url.protocol==="http:")return url.href;}catch(_){}
-      }
-    }
-    return FALLBACK_IMAGE;
-  }
-  function date(value){
-    if(!value)return "Not specified";
-    const d=new Date(value);
-    if(Number.isNaN(d.getTime()))return String(value);
-    return new Intl.DateTimeFormat("en-US",{day:"2-digit",month:"short",year:"numeric"}).format(d);
-  }
-  function show(id){["loading","error","catalog","details"].forEach(key=>byId(key).classList.toggle("hidden",key!==id));}
-  function showError(message){byId("errorText").textContent=message;show("error");}
-  function addPill(value){if(!value)return;const pill=document.createElement("span");pill.className="pill";pill.textContent=value;byId("gamePills").append(pill);}
-  function detail(label,value){
-    const row=document.createElement("div");row.className="detail";
-    const key=document.createElement("span");key.className="detail-label";key.textContent=label;
-    const val=document.createElement("span");val.className="detail-value";val.textContent=text(value);
-    row.append(key,val);byId("detailsList").append(row);
-  }
-  function renderGame(game){
-    const title=text(game.title,"Untitled experience");
-    const image=safeImage(game);
-    byId("gameTitle").textContent=title;
-    byId("gameCreator").textContent="Created by "+text(game.developer,"PINKORI Creator");
-    byId("gameIcon").src=image;byId("gameIcon").onerror=function(){this.onerror=null;this.src=FALLBACK_IMAGE;};
-    byId("hero").style.setProperty("--hero-image",'url("'+image.replace(/["\\]/g,"\\$&")+'")');
-    byId("gamePills").replaceChildren();
-    addPill(text(game.genre,"Genre not specified"));
-    addPill("Content: "+text(game.maturity,"Not rated"));
-    if(game.voiceChat)addPill("Voice chat: "+String(game.voiceChat));
-    byId("activePlayers").textContent=number(game.active);
-    byId("visits").textContent=number(game.visits);
-    byId("maturity").textContent=text(game.maturity,"Not rated");
-    const description=byId("description");
-    description.textContent=text(game.description,"The creator has not added a description yet.");
-    description.classList.toggle("empty",!game.description);
-    byId("detailsList").replaceChildren();
-    detail("Content maturity",game.maturity);
-    detail("Developer",game.developer);
-    detail("Genre",game.genre);
-    detail("Server size",game.serverSize);
-    detail("Voice chat",game.voiceChat||"Not supported");
-    detail("Camera",game.camera);
-    detail("Servers",game.servers);
-    detail("Created",date(game.createdAt||game.created));
-    detail("Last updated",date(game.updatedAt||game.updated));
-    const playUrl=game.playUrl||game.url||"";
-    const play=byId("playButton");
-    let validPlayUrl="";
-    try{const u=new URL(playUrl,location.origin);if((u.protocol==="https:"||u.protocol==="http:")&&playUrl)validPlayUrl=u.href;}catch(_){}
-    if(validPlayUrl){
-      play.href=validPlayUrl;play.target="_blank";play.rel="noopener noreferrer";play.classList.remove("disabled");play.removeAttribute("aria-disabled");play.innerHTML="▶ <span>Play</span>";
-      byId("playNote").textContent="Opens the published game link in a new tab.";
-    }else{
-      play.removeAttribute("href");play.removeAttribute("target");play.classList.add("disabled");play.setAttribute("aria-disabled","true");play.innerHTML="▶ <span>Play unavailable</span>";
-      byId("playNote").textContent="A play link has not been published for this experience.";
-    }
-    show("details");
-  }
-  function renderCatalog(){
-    const list=byId("gameList");list.replaceChildren();
-    allGames.forEach(game=>{
-      const a=document.createElement("a");a.className="game-card";a.href="?id="+encodeURIComponent(String(game.id));
-      const img=document.createElement("img");img.src=safeImage(game);img.alt="";img.loading="lazy";img.onerror=function(){this.onerror=null;this.src=FALLBACK_IMAGE;};
-      const copy=document.createElement("span");copy.style.minWidth="0";
-      const name=document.createElement("strong");name.textContent=text(game.title,"Untitled experience");
-      const meta=document.createElement("small");meta.textContent=text(game.developer,"PINKORI Creator")+" · "+text(game.genre,"Game");
-      copy.append(name,meta);a.append(img,copy);list.append(a);
-    });
-    show("catalog");
+  const el=id=>document.getElementById(id);
+  const value=(...items)=>items.find(v=>v!==undefined&&v!==null&&String(v).trim()!=="");
+  const display=v=>v===undefined||v===null||String(v).trim()===""?"Not specified":String(v);
+  const fmt=v=>{if(v===undefined||v===null||String(v).trim()==="")return "—";const n=Number(v);return Number.isFinite(n)?new Intl.NumberFormat().format(n):String(v);};
+  const date=v=>{if(!v)return "Not specified";const d=new Date(v);return Number.isNaN(d.getTime())?String(v):new Intl.DateTimeFormat("en-US",{day:"2-digit",month:"short",year:"numeric"}).format(d);};
+  function showError(message){el("loading").classList.add("hidden");el("gameContent").classList.add("hidden");el("errorText").textContent=message;el("error").classList.remove("hidden");}
+  function addDetail(label,v){const row=document.createElement("div");row.className="detail-row";const key=document.createElement("span");key.className="detail-label";key.textContent=label;const val=document.createElement("span");val.className="detail-value";val.textContent=display(v);row.append(key,val);el("detailsList").append(row);}
+  function render(game){
+    el("gameTitle").textContent=display(game.title||game.name);
+    el("gameDeveloper").textContent=display(game.developer||game.creator||game.createdBy);
+    const image=value(game.image,game.imageUrl,game.imageURL,game.image_url,game.thumbnail,game.thumbnailUrl,game.thumbnail_url,game.icon,game.iconUrl,game.icon_url,game.cover)||FALLBACK_IMAGE;
+    el("gameIcon").src=image;el("gameIcon").onerror=function(){this.onerror=null;this.src=FALLBACK_IMAGE;};
+    el("rating").textContent=value(game.rating,game.ratingPercent,game.likesPercent)?String(value(game.rating,game.ratingPercent,game.likesPercent))+(String(value(game.rating,game.ratingPercent,game.likesPercent)).includes("%")?"":"%"):"—";
+    el("active").textContent=fmt(value(game.active,game.activePlayers,game.playing));
+    el("visits").textContent=fmt(value(game.visits,game.visitCount,game.plays));
+    el("maturity").textContent=display(value(game.maturity,game.contentMaturity,game.ageRating));
+    el("description").textContent=display(game.description);
+    const voteCount=value(game.votes,game.voteCount,game.totalVotes);
+    el("votePercent").textContent=value(game.rating,game.ratingPercent,game.likesPercent)?el("rating").textContent+" positive rating":"Rating not available";
+    el("voteCount").textContent=voteCount===undefined?"VOTES":fmt(voteCount)+" VOTES";
+    el("detailsList").replaceChildren();
+    addDetail("Content Maturity",value(game.maturity,game.contentMaturity,game.ageRating));
+    addDetail("Developer",value(game.developer,game.creator,game.createdBy));
+    addDetail("Server Size",value(game.serverSize,game.maxPlayers,game.playersPerServer));
+    addDetail("Genre",value(game.genre,game.category));
+    addDetail("Created",date(value(game.createdAt,game.created,game.creationDate)));
+    addDetail("Updated",date(value(game.updatedAt,game.updated,game.updatedAt)));
+    addDetail("Voice Chat",value(game.voiceChat,game.voice_chat,game.voiceEnabled));
+    addDetail("Camera",value(game.camera,game.cameraMode));
+    addDetail("Servers",value(game.servers,game.serverCount));
+    const playUrl=value(game.playUrl,game.url,game.launchUrl);
+    const play=el("playButton");
+    if(playUrl){try{const u=new URL(playUrl,location.origin);if(u.protocol==="https:"||u.protocol==="http:"){play.disabled=false;play.textContent="▶  Play";play.onclick=()=>window.open(u.href,"_blank","noopener,noreferrer");}}catch(_){}}
+    el("loading").classList.add("hidden");el("error").classList.add("hidden");el("gameContent").classList.remove("hidden");
   }
   async function init(){
+    if(!requestedId){showError("Select a game in PINKORI to view its details. Open Game Details from the game card.");return;}
     try{
-      const response=await fetch(CATALOG_URL,{method:"GET",mode:"cors",cache:"no-store",headers:{Accept:"application/json"}});
-      if(!response.ok)throw new Error("Catalog returned HTTP "+response.status);
+      const response=await fetch(CATALOG_URL,{cache:"no-store",headers:{Accept:"application/json"}});
+      if(!response.ok)throw new Error("HTTP "+response.status);
       const payload=await response.json();
-      allGames=(Array.isArray(payload.experiences)?payload.experiences:[]).filter(game=>game&&game.id!==undefined&&game.id!==null).map(game=>({...game,id:String(game.id)}));
-      if(!allGames.length){showError("There are no public games available right now.");return;}
-      if(!requestedId){renderCatalog();return;}
-      const selected=allGames.find(game=>String(game.id)===String(requestedId));
-      if(!selected){showError("This game could not be found. It may have been removed or is no longer public.");return;}
-      renderGame(selected);
-    }catch(error){
-      console.error("PINKORI game details failed to load:",error);
-      showError("Could not load the game catalog. Check your connection and try again.");
-    }
+      const games=Array.isArray(payload.experiences)?payload.experiences:[];
+      const game=games.find(item=>item&&String(item.id)===String(requestedId));
+      if(!game){showError("This game could not be found. It may have been removed or is no longer public.");return;}
+      render(game);
+    }catch(error){console.error("PINKORI game details:",error);showError("Could not load this game's information. Check your connection and try again.");}
   }
-  byId("backButton").addEventListener("click",function(){
-    if(history.length>1){history.back();return;}
-    if(requestedId){location.href=location.pathname;return;}
-    location.href="https://pinkori.vercel.app/";
-  });
-  byId("playButton").addEventListener("click",function(event){if(this.getAttribute("aria-disabled")==="true")event.preventDefault();});
+  el("backButton").addEventListener("click",event=>{event.preventDefault();if(history.length>1)history.back();else location.href="https://pinkori.vercel.app/";});
   init();
 })();
 </script>
