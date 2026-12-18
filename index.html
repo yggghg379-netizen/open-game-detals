@@ -33,7 +33,7 @@ button,a{font:inherit}
 .votes-percent{font-size:14px;color:#bbb}
 .votes-count{font-size:12px;color:#bbb;margin-top:3px}
 .votes-buttons{display:flex;gap:8px}
-.vote-btn{filter:grayscale(1) brightness(.62);background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 12px;border-radius:8px;display:grid;place-items:center}
+.vote-btn{filter:grayscale(1) brightness(.62);background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 12px;border-radius:8px;display:grid;place-items:center;cursor:pointer;transition:filter .15s,border-color .15s,background .15s}.vote-btn.active-like{filter:none;color:#62d98b;border-color:#62d98b;background:rgba(98,217,139,.12)}.vote-btn.active-dislike{filter:none;color:#ff7785;border-color:#ff7785;background:rgba(255,119,133,.12)}.vote-btn:disabled{opacity:.5;cursor:wait}
 .details-list{display:flex;flex-direction:column}
 .detail-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;min-width:0}
 .detail-row:last-child{border-bottom:0}
@@ -81,9 +81,9 @@ button,a{font:inherit}
           <div class="votes-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></div>
           <div><div class="votes-percent" id="votePercent">Rating not available</div><div class="votes-count" id="voteCount">VOTES</div></div>
         </div>
-        <div class="votes-buttons" aria-hidden="true">
-          <span class="vote-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23 3h-4v12h4V3zM1 13c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.58-6.59c.37-.36.59-.86.59-1.41V5c0-1.1-.9-2-2-2H7c-.83 0-1.54.5-1.84 1.22L2.14 11.27c-.09.23-.14.47-.14.73v1z"/></svg></span>
-          <span class="vote-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></span>
+        <div class="votes-buttons">
+          <button class="vote-btn" id="likeButton" type="button" aria-label="Like" title="Like"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23 3h-4v12h4V3zM1 13c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.58-6.59c.37-.36.59-.86.59-1.41V5c0-1.1-.9-2-2-2H7c-.83 0-1.54.5-1.84 1.22L2.14 11.27c-.09.23-.14.47-.14.73v1z"/></svg></button>
+          <button class="vote-btn" id="dislikeButton" type="button" aria-label="Dislike" title="Dislike"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
         </div>
       </section>
       <section class="details-list" id="detailsList"></section>
@@ -99,6 +99,10 @@ button,a{font:inherit}
 (function(){
   "use strict";
   const CATALOG_URL="https://pinkori-game.vercel.app/api/catalog";
+  const RATING_URL="https://pinkori-game.vercel.app/api/game-rating";
+  const sessionParams=new URLSearchParams(location.hash.slice(1));
+  const sessionToken=sessionParams.get("sessionToken")||"";
+  let currentGameId="";
   const FALLBACK_IMAGE="https://pinkori-cdn.vercel.app/logogame.png";
   const params=new URLSearchParams(location.search);
   const requestedId=params.get("id")||params.get("gameId")||params.get("experienceId")||"";
@@ -109,19 +113,52 @@ button,a{font:inherit}
   const date=v=>{if(!v)return "Not specified";const d=new Date(v);return Number.isNaN(d.getTime())?String(v):new Intl.DateTimeFormat("en-US",{day:"2-digit",month:"short",year:"numeric"}).format(d);};
   function showError(message){el("loading").classList.add("hidden");el("gameContent").classList.add("hidden");el("errorText").textContent=message;el("error").classList.remove("hidden");}
   function addDetail(label,v){const row=document.createElement("div");row.className="detail-row";const key=document.createElement("span");key.className="detail-label";key.textContent=label;const val=document.createElement("span");val.className="detail-value";val.textContent=display(v);row.append(key,val);el("detailsList").append(row);}
+  function setRating(data){
+    const likes=Number(data.likes||0),dislikes=Number(data.dislikes||0),votes=likes+dislikes;
+    el("rating").textContent=data.rating===null||data.rating===undefined?"—":Number(data.rating)+"%";
+    el("votePercent").textContent=data.rating===null||data.rating===undefined?"No ratings yet":Number(data.rating)+"% positive rating";
+    el("voteCount").textContent=fmt(votes)+" VOTES";
+    el("likeButton").classList.toggle("active-like",data.myVote==="like");
+    el("dislikeButton").classList.toggle("active-dislike",data.myVote==="dislike");
+  }
+  async function loadRating(){
+    const headers={Accept:"application/json"};
+    if(sessionToken)headers.Authorization="Bearer "+sessionToken;
+    const response=await fetch(RATING_URL+"?gameId="+encodeURIComponent(currentGameId),{headers,cache:"no-store"});
+    if(!response.ok)throw new Error("Could not load rating");
+    setRating(await response.json());
+  }
+  async function submitVote(vote){
+    if(!sessionToken){el("votePercent").textContent="Sign in with Discord to rate this game";return;}
+    const button=el(vote==="like"?"likeButton":"dislikeButton");
+    const buttons=[el("likeButton"),el("dislikeButton")];
+    buttons.forEach(item=>item.disabled=true);
+    try{
+      const response=await fetch(RATING_URL+"?gameId="+encodeURIComponent(currentGameId),{
+        method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+sessionToken},
+        body:JSON.stringify({vote})
+      });
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||"Vote could not be saved.");
+      setRating(data);
+    }catch(error){el("votePercent").textContent=error.message||"Vote could not be saved.";}
+    finally{buttons.forEach(item=>item.disabled=false);}
+  }
+  el("likeButton").addEventListener("click",()=>submitVote("like"));
+  el("dislikeButton").addEventListener("click",()=>submitVote("dislike"));
   function render(game){
+    currentGameId=String(game.id||requestedId);
     el("gameTitle").textContent=display(game.title||game.name);
     el("gameDeveloper").textContent=display(game.developer||game.creator||game.createdBy);
     const image=value(game.image,game.imageUrl,game.imageURL,game.image_url,game.thumbnail,game.thumbnailUrl,game.thumbnail_url,game.icon,game.iconUrl,game.icon_url,game.cover)||FALLBACK_IMAGE;
     el("gameIcon").src=image;el("gameIcon").onerror=function(){this.onerror=null;this.src=FALLBACK_IMAGE;};
-    el("rating").textContent=value(game.rating,game.ratingPercent,game.likesPercent)?String(value(game.rating,game.ratingPercent,game.likesPercent))+(String(value(game.rating,game.ratingPercent,game.likesPercent)).includes("%")?"":"%"):"—";
+    el("rating").textContent="—";
     el("active").textContent=fmt(value(game.active,game.activePlayers,game.playing));
     el("visits").textContent=fmt(value(game.visits,game.visitCount,game.plays));
     el("maturity").textContent=display(value(game.maturity,game.contentMaturity,game.ageRating));
     el("description").textContent=display(game.description);
-    const voteCount=value(game.votes,game.voteCount,game.totalVotes);
-    el("votePercent").textContent=value(game.rating,game.ratingPercent,game.likesPercent)?el("rating").textContent+" positive rating":"Rating not available";
-    el("voteCount").textContent=voteCount===undefined?"VOTES":fmt(voteCount)+" VOTES";
+    el("votePercent").textContent="Loading rating...";
+    el("voteCount").textContent="0 VOTES";
     el("detailsList").replaceChildren();
     addDetail("Content Maturity",value(game.maturity,game.contentMaturity,game.ageRating));
     addDetail("Developer",value(game.developer,game.creator,game.createdBy));
@@ -136,6 +173,7 @@ button,a{font:inherit}
     const play=el("playButton");
     if(playUrl){try{const u=new URL(playUrl,location.origin);if(u.protocol==="https:"||u.protocol==="http:"){play.disabled=false;play.textContent="▶  Play";play.onclick=()=>window.open(u.href,"_blank","noopener,noreferrer");}}catch(_){}}
     el("loading").classList.add("hidden");el("error").classList.add("hidden");el("gameContent").classList.remove("hidden");
+    loadRating().catch(()=>{el("votePercent").textContent="Rating unavailable";});
   }
   async function init(){
     if(!requestedId){showError("Select a game in PINKORI to view its details. Open Game Details from the game card.");return;}
